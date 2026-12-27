@@ -121,16 +121,22 @@ class CDSStructuredListRow extends HostListenerMixin(LitElement) {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- https://github.com/carbon-design-system/carbon/issues/20452
   // @ts-ignore: The decorator refers to this method but TS thinks this method is not referred to
   private _handleKeydown = (event: KeyboardEvent) => {
+    // Leave the keys to the controls inside the row, such as buttons and links
+    if (event.target !== this) {
+      return;
+    }
     const { _inputNode: inputNode } = this;
     const manager = this._manager;
     if (inputNode && manager) {
       const navigationDirection = navigationDirectionForKey[event.key];
       if (navigationDirection) {
+        event.preventDefault(); // Prevent default (scrolling) behavior
         manager.select(
           manager.navigate(this._radioButtonDelegate, navigationDirection)
         );
       }
       if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault(); // Prevent default (scrolling) behavior
         manager.select(this._radioButtonDelegate);
       }
     }
