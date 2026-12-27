@@ -382,6 +382,26 @@ describe('cds-slider', () => {
     expect(el.value).to.equal(50);
   });
 
+  it('should not scroll the page when an arrow key moves the thumb', async () => {
+    const el = await fixture(
+      html`<cds-slider min="0" max="100" value="50"></cds-slider>`
+    );
+    const thumb = el.shadowRoot?.querySelector('#thumb');
+    const press = (key) => {
+      const event = new KeyboardEvent('keydown', {
+        key,
+        bubbles: true,
+        cancelable: true,
+      });
+      thumb?.dispatchEvent(event);
+      return event;
+    };
+
+    expect(press('ArrowDown').defaultPrevented).to.be.true;
+    expect(press('ArrowUp').defaultPrevented).to.be.true;
+    expect(press('Tab').defaultPrevented).to.be.false;
+  });
+
   it('should update upper value on slider input change and set warn text', async () => {
     const el = await fixture(
       html` <cds-slider

@@ -265,6 +265,7 @@ class CDSSlider extends HostListenerMixin(FormMixin(FocusMixin(LitElement))) {
     const { key, shiftKey } = event;
     if (!this.disabled && !this.readonly) {
       if (key in THUMB_DIRECTION) {
+        event.preventDefault(); // Prevent default (scrolling) behavior
         const {
           max: rawMax,
           min: rawMin,

@@ -216,6 +216,16 @@ describe('Slider', () => {
       expect(onChange).toHaveBeenLastCalledWith({ value: 2 });
     });
 
+    it('should not scroll the page when an arrow key moves the thumb', () => {
+      renderSlider({ value: 50, max: 100, min: 0 });
+      const theSlider = screen.getByRole('slider');
+
+      // `fireEvent` returns `false` when the default action is prevented
+      expect(fireEvent.keyDown(theSlider, { key: 'ArrowDown' })).toBe(false);
+      expect(fireEvent.keyDown(theSlider, { key: 'ArrowUp' })).toBe(false);
+      expect(fireEvent.keyDown(theSlider, { key: 'Tab' })).toBe(true);
+    });
+
     it('should accurately position slider on mount', () => {
       const { container } = renderSlider({ value: 50, max: 100, min: 0 });
       const sliderWrapper = container.querySelector(

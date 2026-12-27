@@ -800,6 +800,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>((props, ref) => {
       return;
     }
 
+    // Prevent the arrow keys from scrolling the page
+    evt.preventDefault();
+
     // If shift was held, account for the stepMultiplier
     if (evt.shiftKey) {
       delta *= stepMultiplier;
