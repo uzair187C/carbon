@@ -224,6 +224,7 @@ class CDSRadioButton extends HostListenerMixin(FocusMixin(LitElement)) {
             : navigationDirectionForKeyVertical;
         const navigationDirection = navigationDirectionForKey[event.key];
         if (navigationDirection) {
+          event.preventDefault(); // Prevent default (scrolling) behavior
           manager.select(
             manager.navigate(radioButtonDelegate, navigationDirection),
             this.readOnly

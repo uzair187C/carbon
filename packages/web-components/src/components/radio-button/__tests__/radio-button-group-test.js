@@ -294,6 +294,30 @@ describe('cds-radio-button-group', () => {
         -1, 0,
       ]);
     });
+
+    it('should not scroll the page when an arrow key moves the selection', async () => {
+      const el = await fixture(html`
+        <cds-radio-button-group
+          name="keyboard-scroll"
+          orientation="vertical"
+          value="test-1">
+          <cds-radio-button value="test-1"></cds-radio-button>
+          <cds-radio-button value="test-2"></cds-radio-button>
+        </cds-radio-button-group>
+      `);
+      const [rb1, rb2] = el.querySelectorAll('cds-radio-button');
+      const event = new KeyboardEvent('keydown', {
+        key: 'ArrowDown',
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+      });
+      rb1.dispatchEvent(event);
+      await el.updateComplete;
+
+      expect(rb2.checked).to.be.true;
+      expect(event.defaultPrevented).to.be.true;
+    });
   });
 
   describe('Invalid and Warning States', () => {
